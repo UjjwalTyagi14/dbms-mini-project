@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payroll Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            text-align: center;
+            color: #34495e;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Payroll Management System</h1>
+
+<div class="container">
+
+    <!-- Add Employee -->
+    <div class="card">
+        <h3>Add Employee</h3>
+        <form action="add_employee.php" method="post">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="department" placeholder="Department" required>
+            <input type="text" name="designation" placeholder="Designation" required>
+            <input type="date" name="doj" required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Salary -->
+    <div class="card">
+        <h3>Add Salary</h3>
+        <form action="add_salary.php" method="post">
+            <input type="number" name="emp_id" placeholder="Employee ID" required>
+            <input type="date" name="start_date" required>
+            <input type="date" name="end_date" required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Allowance -->
+    <div class="card">
+        <h3>Allowance</h3>
+        <form action="add_allowance.php" method="post">
+            <input type="number" name="emp_id" placeholder="Employee ID" required>
+            <input type="number" name="da" placeholder="DA">
+            <input type="number" name="hra" placeholder="HRA">
+            <input type="number" name="medical" placeholder="Medical">
+            <input type="number" name="arrears" placeholder="Arrears">
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Deduction -->
+    <div class="card">
+        <h3>Deduction</h3>
+        <form action="add_deduction.php" method="post">
+            <input type="number" name="emp_id" placeholder="Employee ID" required>
+            <input type="number" name="hostel" placeholder="Hostel">
+            <input type="number" name="bus" placeholder="Bus">
+            <input type="number" name="security" placeholder="Security">
+            <input type="number" name="welfare" placeholder="Welfare">
+            <input type="number" name="other" placeholder="Other">
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Leave -->
+    <div class="card">
+        <h3>Leave</h3>
+        <form action="add_leave.php" method="post">
+            <input type="number" name="emp_id" placeholder="Employee ID" required>
+            <input type="number" name="leaves" placeholder="Leaves">
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Generate -->
+    <div class="card">
+        <h3>Generate Salary</h3>
+        <form action="generate_salary.php" method="post">
+            <input type="number" name="emp_id" placeholder="Employee ID" required>
+            <button type="submit">Generate</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
